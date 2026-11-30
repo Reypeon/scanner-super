@@ -1,63 +1,60 @@
-export class Cart {
-  constructor(updateCallback) {
-    const saved = localStorage.getItem("scanner_cart");
-    this.items = saved ? JSON.parse(saved) : [];
-    this.updateCallback = updateCallback;
-    this.calculate();
+import { useCallback, useEffect, useMemo, useState } from "react";
+
+const STORAGE_KEY = "scanner_cart";
+
+const load = () => {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    return Array.isArray(saved) ? saved : [];
+  } catch {
+    return [];
   }
+};
 
-  addPrice(price, image = null) {
-    const value = parseFloat(price);
-    if (isNaN(value)) return null;
+/** Carrito guardado en localStorage. */
+export function useCart() {
+  const [items, setItems] = useState(load);
 
-    const newItem = {
-      id: Date.now(),
-      price: value,
-      qty: 1,
-      image,
-    };
-
-    this.items.push(newItem);
-    this.save();
-
-    return newItem.id;
-  }
-
-  updateQty(id, change) {
-    const item = this.items.find((i) => i.id === id);
-    if (!item) return;
-
-    item.qty += change;
-
-    if (item.qty <= 0) {
-      this.items = this.items.filter((i) => i.id !== id);
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+    } catch {
+      // localStorage lleno: guardamos sin fotos
+      localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify(items.map(({ image, ...rest }) => rest))
+      );
     }
+  }, [items]);
 
-    this.save();
-  }
+  const addItem = useCallback((price, image = null) => {
+    const value = Number(price);
+    if (!Number.isFinite(value) || value <= 0) return;
+    setItems((prev) => [
+      { id: Date.now() + Math.random(), price: value, qty: 1, image },
+      ...prev,
+    ]);
+  }, []);
 
-  setImage(id, imageData) {
-    const item = this.items.find((i) => i.id === id);
-    if (item) item.image = imageData;
-    this.save();
-  }
-
-  clear() {
-    this.items = [];
-    this.save();
-  }
-
-  save() {
-    localStorage.setItem("scanner_cart", JSON.stringify(this.items));
-    this.calculate();
-  }
-
-  calculate() {
-    const total = this.items.reduce(
-      (acc, item) => acc + item.price * item.qty,
-      0
+  const updateQty = useCallback((id, change) => {
+    setItems((prev) =>
+      prev
+        .map((i) => (i.id === id ? { ...i, qty: i.qty + change } : i))
+        .filter((i) => i.qty > 0)
     );
+  }, []);
 
-    this.updateCallback(this.items, total);
-  }
+  const removeItem = useCallback((id) => {
+    setItems((prev) => prev.filter((i) => i.id !== id));
+  }, []);
+
+  const clear = useCallback(() => setItems([]), []);
+
+  const total = useMemo(
+    () => items.reduce((acc, i) => acc + i.price * i.qty, 0),
+    [items]
+  );
+  const count = useMemo(() => items.reduce((acc, i) => acc + i.qty, 0), [items]);
+
+  return { items, total, count, addItem, updateQty, removeItem, clear };
 }
