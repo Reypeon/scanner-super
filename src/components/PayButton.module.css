@@ -1,0 +1,46 @@
+/* 🤖 Botón "Pagar con tarjeta" del modo caja. Creado por IA (Claude), 2026-12-06. */
+.pay {
+  margin-top: 16px;
+  padding: 14px;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+}
+.btn {
+  width: 100%;
+  height: 54px;
+  border: 0;
+  border-radius: 16px;
+  font-weight: 800;
+  font-size: 17px;
+  cursor: pointer;
+  color: #04210f;
+  background: linear-gradient(180deg, #7dffb0, #2ed573 55%, #1fae5b);
+  box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.2);
+}
+.btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.hint {
+  margin: 8px 0 0;
+  font-size: 13px;
+  opacity: 0.75;
+  text-align: center;
+}
+.test {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  background: rgba(255, 200, 0, 0.2);
+  color: #ffd84d;
+}
+.error {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: #ffb3c1;
+  text-align: center;
+}

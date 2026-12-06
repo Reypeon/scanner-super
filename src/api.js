@@ -1,3 +1,7 @@
+/**
+ * @file Cliente del API gateway: `warmUp()` y `scanPrice(blob)` → lista de candidatos.
+ * 🤖 Encabezado de documentación agregado por IA (Claude).
+ */
 // En desarrollo queda vacío y Vite redirige /api al servidor local.
 // En producción configurá VITE_API_URL (ver .env.example).
 const API_URL = (import.meta.env.VITE_API_URL || "").replace(/\/+$/, "");
@@ -19,7 +23,12 @@ export async function scanPrice(blob) {
   try {
     data = await response.json();
   } catch {
-    throw new Error("Respuesta inválida del servidor");
+    // No vino JSON: casi siempre es porque el servidor Express no está
+    // corriendo, o porque Vite no tiene el proxy /api (falta reiniciarlo).
+    throw new Error(
+      `El servidor no respondió bien (HTTP ${response.status}). ` +
+        "Revisá que `npm run dev` esté corriendo en la carpeta server y reiniciá Vite."
+    );
   }
 
   if (!response.ok || data.status !== "success") {

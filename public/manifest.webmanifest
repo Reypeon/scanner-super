@@ -1,0 +1,17 @@
+{
+  "name": "ScanPrice - Lista de súper",
+  "short_name": "ScanPrice",
+  "description": "Escaneá precios del súper, armá tu lista y controlá lo que te cobran.",
+  "lang": "es-AR",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["fullscreen", "standalone"],
+  "background_color": "#0b0018",
+  "theme_color": "#0b0018",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

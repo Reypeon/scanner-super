@@ -1,20 +1,32 @@
 :root {
-  --bg: #0b0f17;
-  --surface: #131a26;
-  --surface-2: #1b2433;
-  --border: rgba(255, 255, 255, 0.08);
-  --text: #f3f6fb;
-  --muted: #8b97ab;
-  --accent: #22d39b;
-  --accent-2: #12b3e8;
-  --accent-ink: #04211a;
-  --danger: #ff5c6c;
-  --radius: 20px;
-  --shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+  --bg: #0b0018;
+  --surface: #170a2e;
+  --surface-2: #22103f;
+  --border: rgba(255, 255, 255, 0.1);
+  --text: #fff6ff;
+  --muted: #b49ccf;
+  --pink: #ff2bd6;
+  --cyan: #00f0ff;
+  --gold: #ffd54a;
+  --green: #39ff88;
+  --purple: #9d4dff;
+  --danger: #ff4d6d;
+  --accent: var(--gold);
+  --accent-2: var(--pink);
+  --accent-ink: #2a0a00;
+  --radius: 22px;
+  --shadow: 0 14px 40px rgba(0, 0, 0, 0.55);
+  --glow-pink: 0 0 18px rgba(255, 43, 214, 0.55);
+  --glow-gold: 0 0 22px rgba(255, 213, 74, 0.55);
+  --glow-cyan: 0 0 18px rgba(0, 240, 255, 0.5);
+  --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --display: "Bungee", "Impact", system-ui, sans-serif;
 
   color-scheme: dark;
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: "Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -24,14 +36,55 @@
   box-sizing: border-box;
 }
 
+/* La página entera NO scrollea: es una "app" a pantalla completa.
+   Solo scrollea la lista de adentro, así no hay rebote ni bordes blancos. */
 html,
 body {
   margin: 0;
-  min-height: 100%;
-  background:
-    radial-gradient(1200px 600px at 50% -200px, rgba(34, 211, 155, 0.12), transparent 60%),
-    var(--bg);
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: manipulation;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
   color: var(--text);
+  background:
+    radial-gradient(900px 500px at 10% -10%, rgba(255, 43, 214, 0.22), transparent 60%),
+    radial-gradient(900px 500px at 110% 10%, rgba(0, 240, 255, 0.16), transparent 60%),
+    radial-gradient(700px 600px at 50% 120%, rgba(157, 77, 255, 0.25), transparent 60%),
+    var(--bg);
+}
+
+/* brillitos de fondo */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1.5px 1.5px at 20% 30%, rgba(255, 255, 255, 0.5), transparent),
+    radial-gradient(1.5px 1.5px at 70% 15%, rgba(255, 213, 74, 0.6), transparent),
+    radial-gradient(1px 1px at 40% 80%, rgba(0, 240, 255, 0.6), transparent),
+    radial-gradient(1.5px 1.5px at 85% 60%, rgba(255, 43, 214, 0.6), transparent),
+    radial-gradient(1px 1px at 10% 70%, rgba(255, 255, 255, 0.4), transparent);
+  animation: twinkle 4s ease-in-out infinite alternate;
+  z-index: 0;
+}
+
+@keyframes twinkle {
+  to {
+    opacity: 0.35;
+  }
+}
+
+#root {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+}
+
+img {
+  -webkit-user-drag: none;
 }
 
 button {
@@ -44,6 +97,31 @@ button:disabled {
   cursor: not-allowed;
 }
 
-input {
+/* iPhone hace zoom si un campo tiene letra menor a 16px: lo evitamos */
+input,
+textarea,
+select {
   font: inherit;
+  color: inherit;
+  font-size: max(16px, 1em);
+  -webkit-appearance: none;
+  appearance: none;
+  border-radius: 0;
+}
+
+/* sin menú de "copiar/guardar imagen" al mantener apretado en iPhone */
+img,
+button {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
