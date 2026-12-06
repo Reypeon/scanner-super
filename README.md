@@ -73,3 +73,14 @@ En producción configurá `VITE_API_URL` (ver `.env.example`).
 
 **HTTPS obligatorio:** la cámara (`getUserMedia`) solo funciona en `https://` o en
 `localhost`; en producción hace falta un certificado SSL válido.
+
+## 🤖 Publicada
+
+> 🤖 Sección agregada por IA (Claude), 2026-12-06.
+
+- App: https://scanner-super.vercel.app (Vercel, se publica sola con cada push a `main`)
+- Server: https://scann-server.onrender.com (Render, `VITE_API_URL` en Vercel apunta acá)
+- OCR: https://scann-ocr.onrender.com (Render, Docker)
+
+En el plan gratis de Render los servicios se duermen a los 15 minutos sin uso:
+el primer escaneo después de un rato puede tardar cerca de un minuto.
