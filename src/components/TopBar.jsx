@@ -1,0 +1,47 @@
+/**
+ * @file Barra superior: logo, botones "Instalar" y "Manual", y el HUD del juego.
+ * 🤖 Extraído y documentado por IA (Claude) desde `App.jsx`.
+ */
+import React from "react";
+import GameHud from "../GameHud.jsx";
+import { sfx } from "../sfx.js";
+import styles from "../../app.module.css";
+
+/**
+ * @param {object} props
+ * @param {object} props.game Estado del juego (`useGame`).
+ * @param {boolean} props.canInstall Si se muestra el botón "Instalar".
+ * @param {() => void} props.onInstall
+ * @param {() => void} props.onManual Abre la carga manual de precio.
+ * @param {boolean} props.muted
+ * @param {() => void} props.onToggleMute
+ * @param {() => void} props.onTrophies Abre la pantalla de logros.
+ */
+const TopBar = ({ game, canInstall, onInstall, onManual, muted, onToggleMute, onTrophies }) => (
+  <header className={styles.topbar}>
+    <div className={styles.brand}>
+      <span className={styles.logo}>🎰</span>
+      <span className={styles.brandText}>
+        SCAN<b>PRICE</b>
+      </span>
+      {canInstall && (
+        <button type="button" className={styles.installBtn} onClick={onInstall}>
+          📲 Instalar
+        </button>
+      )}
+      <button
+        type="button"
+        className={styles.manualBtn}
+        onClick={() => {
+          sfx.tap();
+          onManual();
+        }}
+      >
+        ✍️ Manual
+      </button>
+    </div>
+    <GameHud game={game} muted={muted} onToggleMute={onToggleMute} onTrophies={onTrophies} />
+  </header>
+);
+
+export default TopBar;

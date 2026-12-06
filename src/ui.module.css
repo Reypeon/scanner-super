@@ -1,0 +1,913 @@
+/* ===================== Rodillos tipo tragamonedas ===================== */
+.slot {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--display);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.slotSep {
+  display: inline-block;
+  padding: 0 0.02em;
+}
+
+.reel {
+  display: inline-block;
+  height: 1em;
+  overflow: hidden;
+  position: relative;
+}
+
+.reelStrip {
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.9s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+.reelStrip span {
+  height: 1em;
+  line-height: 1;
+  text-align: center;
+}
+
+.reel:nth-child(2n) .reelStrip {
+  transition-duration: 1.1s;
+}
+.reel:nth-child(3n) .reelStrip {
+  transition-duration: 1.3s;
+}
+
+/* ===================== Confeti ===================== */
+.confetti {
+  position: fixed;
+  left: 50%;
+  bottom: 70px;
+  width: 0;
+  height: 0;
+  z-index: 90;
+  pointer-events: none;
+}
+
+.piece,
+.coin {
+  position: absolute;
+  left: 0;
+  top: 0;
+  animation: burst ease-out forwards;
+}
+
+.piece {
+  width: 9px;
+  height: 14px;
+  border-radius: 2px;
+}
+
+.coin {
+  font-size: 22px;
+}
+
+@keyframes burst {
+  0% {
+    transform: translate(0, 0) rotate(0);
+    opacity: 1;
+  }
+  55% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--x), calc(var(--y) + 25vh)) rotate(var(--r));
+    opacity: 0;
+  }
+}
+
+/* ===================== HUD ===================== */
+.hud {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.levelBadge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #fff3b0, var(--gold) 45%, #c07a00);
+  color: #3a1600;
+  box-shadow: var(--glow-gold), inset 0 -3px 0 rgba(0, 0, 0, 0.25);
+  line-height: 1;
+}
+
+.levelBadge span {
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.levelBadge strong {
+  font-family: var(--display);
+  font-size: 18px;
+}
+
+.xpWrap {
+  flex: 1;
+  min-width: 0;
+}
+
+.xpTop {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.hudStats {
+  display: flex;
+  gap: 8px;
+}
+
+.hudStats b {
+  color: var(--text);
+}
+
+.combo {
+  color: var(--gold) !important;
+  text-shadow: var(--glow-gold);
+  animation: comboPulse 0.8s ease-in-out infinite alternate;
+}
+
+@keyframes comboPulse {
+  to {
+    transform: scale(1.15);
+  }
+}
+
+.xpBar {
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.xpFill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--pink), var(--gold), var(--cyan));
+  background-size: 200% 100%;
+  box-shadow: var(--glow-pink);
+  transition: width 0.8s cubic-bezier(0.2, 1.2, 0.4, 1);
+  animation: shimmer 2s linear infinite;
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.hudBtn {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.hudBtn small {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--pink);
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 18px;
+  box-shadow: var(--glow-pink);
+}
+
+/* ===================== Toasts de juego ===================== */
+.xpFloats {
+  position: fixed;
+  left: 50%;
+  top: 40%;
+  z-index: 95;
+  pointer-events: none;
+}
+
+.xpFloat {
+  position: absolute;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-family: var(--display);
+  font-size: 30px;
+  color: var(--green);
+  text-shadow: 0 0 16px rgba(57, 255, 136, 0.9);
+  animation: floatUp 1.4s ease-out forwards;
+}
+
+@keyframes floatUp {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 20px) scale(0.6);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1.15);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -90px) scale(1);
+  }
+}
+
+.achievements {
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 96;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: min(92vw, 420px);
+  pointer-events: none;
+}
+
+.achievement {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(57, 0, 90, 0.95), rgba(110, 0, 90, 0.95));
+  border: 2px solid var(--gold);
+  box-shadow: var(--glow-gold), var(--shadow);
+  animation: dropIn 3.2s ease forwards;
+}
+
+.achievement small {
+  display: block;
+  font-size: 11px;
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 800;
+}
+
+.achievement strong {
+  font-family: var(--display);
+  font-size: 17px;
+}
+
+.achIcon {
+  font-size: 32px;
+  animation: spinY 1s ease-out;
+}
+
+@keyframes spinY {
+  from {
+    transform: rotateY(720deg) scale(0.3);
+  }
+}
+
+@keyframes dropIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-40px) scale(0.9);
+  }
+  10%,
+  85% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+}
+
+.levelUp {
+  position: fixed;
+  inset: 0;
+  z-index: 97;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(255, 213, 74, 0.25), transparent 60%);
+  animation: fadeInOut 3s ease forwards;
+}
+
+.levelUp div {
+  text-align: center;
+  animation: zoom 3s cubic-bezier(0.2, 1.4, 0.4, 1) forwards;
+}
+
+.levelUp small {
+  display: block;
+  font-family: var(--display);
+  font-size: 18px;
+  color: var(--cyan);
+  text-shadow: var(--glow-cyan);
+}
+
+.levelUp strong {
+  font-family: var(--display);
+  font-size: 56px;
+  color: var(--gold);
+  text-shadow:
+    0 0 20px rgba(255, 213, 74, 0.9),
+    0 0 60px rgba(255, 43, 214, 0.7);
+}
+
+@keyframes zoom {
+  0% {
+    transform: scale(0.2) rotate(-10deg);
+  }
+  20% {
+    transform: scale(1.1) rotate(2deg);
+  }
+  30%,
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes fadeInOut {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  10%,
+  80% {
+    opacity: 1;
+  }
+}
+
+/* ===================== Hojas (sheets) ===================== */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  /* alto visible real (en iPhone se achica cuando aparece el teclado) */
+  top: var(--vvtop, 0px);
+  bottom: auto;
+  height: var(--vvh, 100%);
+  z-index: 60;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(5, 0, 12, 0.7);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  animation: fade 0.2s ease-out;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+.sheet {
+  width: 100%;
+  max-width: 520px;
+  max-height: calc(var(--vvh, 100dvh) - 24px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 10px 18px calc(18px + var(--safe-bottom));
+  border-radius: 28px 28px 0 0;
+  background: linear-gradient(180deg, #22103f, #140828);
+  border: 1px solid rgba(255, 43, 214, 0.35);
+  border-bottom: 0;
+  box-shadow: 0 -10px 50px rgba(255, 43, 214, 0.2);
+  animation: up 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.1);
+}
+
+.sheetTall {
+  min-height: min(70dvh, 640px);
+}
+
+@keyframes up {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+.handle {
+  width: 42px;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+  margin: 0 auto 14px;
+}
+
+.sheetTitle {
+  margin: 0 0 4px;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 22px;
+  color: var(--gold);
+  text-shadow: var(--glow-gold);
+}
+
+.sheetSub {
+  margin: 0 0 14px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.row {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.btnPrimary,
+.btnGhost,
+.btnDanger {
+  height: 52px;
+  border-radius: 16px;
+  font-weight: 800;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.btnPrimary {
+  flex: 1;
+  border: 0;
+  color: #2a0a00;
+  background: linear-gradient(180deg, #ffe680, var(--gold) 50%, #e0a000);
+  box-shadow: var(--glow-gold), inset 0 -4px 0 rgba(0, 0, 0, 0.2);
+}
+
+.btnGhost {
+  width: 100%;
+  margin-top: 16px;
+  border: 1px solid var(--border);
+  background: transparent;
+}
+
+.btnDanger {
+  padding: 0 18px;
+  border: 1px solid rgba(255, 77, 109, 0.5);
+  background: rgba(255, 77, 109, 0.1);
+  color: #ffb3c1;
+}
+
+/* ===================== Detalle de producto ===================== */
+.photoRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.bigPhoto {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 18px;
+  border: 2px dashed rgba(0, 240, 255, 0.4);
+  background: rgba(0, 240, 255, 0.05);
+  overflow: hidden;
+  cursor: pointer;
+  padding: 0;
+  display: grid;
+  place-items: center;
+}
+
+.bigPhoto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bigPhoto span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-size: 30px;
+}
+
+.bigPhoto small {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.photoTag {
+  position: absolute;
+  bottom: 6px;
+  left: 6px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.6);
+  font-size: 11px;
+  font-style: normal;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.field input,
+.money input {
+  height: 50px;
+  padding: 0 14px;
+  border-radius: 14px;
+  border: 1.5px solid var(--border);
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 18px;
+  font-weight: 700;
+  outline: none;
+}
+
+.field input:focus,
+.money input:focus {
+  border-color: var(--cyan);
+  box-shadow: var(--glow-cyan);
+}
+
+.money {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.money b {
+  font-size: 20px;
+  color: var(--gold);
+}
+
+.money input {
+  flex: 1;
+  min-width: 0;
+}
+
+.money button {
+  height: 50px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--cyan);
+  color: #00262a;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.sourceNote {
+  margin: 4px 0 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* ===================== Modo caja ===================== */
+.progress {
+  position: relative;
+  height: 26px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.progress div {
+  height: 100%;
+  background: linear-gradient(90deg, var(--green), var(--cyan));
+  transition: width 0.5s ease;
+}
+
+.progress span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.checkList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.checkItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1.5px solid var(--border);
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.st_ok {
+  border-color: rgba(57, 255, 136, 0.6);
+  background: rgba(57, 255, 136, 0.07);
+}
+
+.st_diff {
+  border-color: rgba(255, 77, 109, 0.8);
+  background: rgba(255, 77, 109, 0.08);
+  animation: wiggle 0.4s ease;
+}
+
+@keyframes wiggle {
+  25% {
+    transform: translateX(-4px);
+  }
+  75% {
+    transform: translateX(4px);
+  }
+}
+
+.checkThumb {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  overflow: hidden;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: var(--surface-2);
+}
+
+.checkThumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.checkInfo {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.checkInfo strong {
+  font-size: 15px;
+}
+
+.checkInfo > span {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.diffText {
+  color: var(--danger);
+}
+
+.dispute {
+  margin-top: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12.5px;
+  color: #ffc9d3;
+}
+
+.dispute button {
+  align-self: flex-start;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--gold);
+  background: rgba(255, 213, 74, 0.12);
+  color: var(--gold);
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.checkBtns {
+  display: flex;
+  gap: 6px;
+}
+
+.okBtn,
+.diffBtn {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  border: 0;
+  font-size: 20px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.okBtn {
+  background: var(--green);
+  color: #002a12;
+  box-shadow: 0 0 12px rgba(57, 255, 136, 0.5);
+}
+
+.diffBtn {
+  background: rgba(255, 77, 109, 0.2);
+  color: var(--danger);
+  border: 1px solid rgba(255, 77, 109, 0.5);
+}
+
+.checkTotals {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 16px 0 8px;
+}
+
+.checkTotals div {
+  display: flex;
+  flex-direction: column;
+  padding: 10px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.checkTotals span {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.checkTotals strong {
+  font-size: 16px;
+}
+
+.good strong {
+  color: var(--green);
+}
+
+.bad strong {
+  color: var(--danger);
+}
+
+/* ===================== Logros ===================== */
+.achGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 8px;
+}
+
+.achCard {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  opacity: 0.55;
+}
+
+.achCard span {
+  font-size: 26px;
+}
+
+.achCard strong {
+  font-size: 14px;
+}
+
+.achCard small {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.achOn {
+  opacity: 1;
+  border-color: var(--gold);
+  background: rgba(255, 213, 74, 0.08);
+  box-shadow: 0 0 14px rgba(255, 213, 74, 0.25);
+}
+
+/* ===================== Visor de foto ===================== */
+.viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 99;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.92);
+  animation: fade 0.2s ease-out;
+}
+
+.viewer img {
+  max-width: 100%;
+  max-height: 80dvh;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.viewer span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+@media (min-width: 860px) {
+  .backdrop {
+    align-items: center;
+    padding: 24px;
+  }
+  .sheet {
+    border-radius: 28px;
+    border-bottom: 1px solid rgba(255, 43, 214, 0.35);
+    max-height: 88dvh;
+    animation-name: popIn;
+  }
+  .handle {
+    display: none;
+  }
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+}
+
+/* ===================== Aviso de instalación en iPhone ===================== */
+.iosTip {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 12px 12px 14px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(0, 240, 255, 0.12), rgba(157, 77, 255, 0.15));
+  border: 1px solid rgba(0, 240, 255, 0.45);
+  box-shadow: var(--glow-cyan);
+  animation: fade 0.3s ease-out;
+}
+
+.iosTipIcon {
+  font-size: 26px;
+  line-height: 1;
+}
+
+.iosTip p {
+  flex: 1;
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.iosTip p strong {
+  display: block;
+  font-size: 15px;
+  color: var(--text);
+}
+
+.iosTip p b {
+  color: var(--text);
+}
+
+.shareIcon {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  background: rgba(0, 122, 255, 0.85);
+  color: #fff !important;
+  font-size: 12px;
+}
+
+.iosTip button {
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+}
+
+.iosTip {
+  grid-column: 1 / -1;
+}

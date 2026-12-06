@@ -1,124 +1,32 @@
-import React, { useEffect, useRef, useState } from "react";
+/**
+ * @file Visor de cámara con recuadro guía y botón de escanear.
+ * 🤖 Modularizado por IA (Claude): la cámara pasó a `hooks/useCamera.js` y el
+ * cálculo del recorte a `lib/crop.js`. Este archivo queda solo con la vista.
+ */
+import React, { useRef } from "react";
 import styles from "./scanner.module.css";
-
-// Tamaño del recuadro guía (fracción del visor). Debe coincidir con el CSS.
-const BOX_W = 0.8;
-const BOX_H = 0.3;
+import { toDataUrl, toJpegBlob } from "./image.js";
+import { useCamera } from "./hooks/useCamera.js";
+import { guideBoxInVideo, makeThumb } from "./lib/crop.js";
 
 /**
  * Muestra la cámara con un recuadro guía. Al escanear, recorta exactamente
  * lo que se ve dentro del recuadro y llama a onCapture(blob, miniatura).
+ * @param {{ onCapture: (blob: Blob, thumb: string|null) => void, busy: boolean }} props
  */
 const Scanner = ({ onCapture, busy }) => {
-  const videoRef = useRef(null);
   const canvasRef = useRef(null);
-  const streamRef = useRef(null);
   const fileRef = useRef(null);
+  // 🤖 Toda la lógica de la cámara (permisos, iPhone, linterna) vive en useCamera.
+  const { videoRef, cameraState, cameraError, hasTorch, torchOn, toggleTorch } = useCamera();
 
-  const [cameraState, setCameraState] = useState("loading"); // loading | ready | error
-  const [cameraError, setCameraError] = useState("");
-  const [torchOn, setTorchOn] = useState(false);
-  const [hasTorch, setHasTorch] = useState(false);
-
-  useEffect(() => {
-    let cancelled = false;
-
-    const start = async () => {
-      if (!navigator.mediaDevices?.getUserMedia) {
-        setCameraState("error");
-        setCameraError(
-          window.isSecureContext
-            ? "Este navegador no permite usar la cámara."
-            : "La cámara necesita HTTPS. Abrí la app con https://"
-        );
-        return;
-      }
-      try {
-        const stream = await navigator.mediaDevices.getUserMedia({
-          audio: false,
-          video: {
-            facingMode: { ideal: "environment" },
-            width: { ideal: 1920 },
-            height: { ideal: 1080 },
-          },
-        });
-        if (cancelled) {
-          stream.getTracks().forEach((t) => t.stop());
-          return;
-        }
-        streamRef.current = stream;
-        const track = stream.getVideoTracks()[0];
-        const caps = track.getCapabilities?.() || {};
-        setHasTorch(Boolean(caps.torch));
-        if (caps.focusMode?.includes("continuous")) {
-          track.applyConstraints({ advanced: [{ focusMode: "continuous" }] }).catch(() => {});
-        }
-
-        const video = videoRef.current;
-        video.srcObject = stream;
-        await video.play().catch(() => {});
-        setCameraState("ready");
-      } catch (err) {
-        console.error(err);
-        setCameraState("error");
-        setCameraError(
-          err.name === "NotAllowedError"
-            ? "Permiso de cámara denegado. Habilitalo en el navegador."
-            : "No se pudo acceder a la cámara."
-        );
-      }
-    };
-
-    start();
-    return () => {
-      cancelled = true;
-      streamRef.current?.getTracks().forEach((t) => t.stop());
-    };
-  }, []);
-
-  const toggleTorch = async () => {
-    const track = streamRef.current?.getVideoTracks()[0];
-    if (!track) return;
-    try {
-      await track.applyConstraints({ advanced: [{ torch: !torchOn }] });
-      setTorchOn((v) => !v);
-    } catch {
-      setHasTorch(false);
-    }
-  };
-
-  const makeThumb = (source, sx, sy, sw, sh) => {
-    const c = document.createElement("canvas");
-    const scale = Math.min(1, 160 / sw);
-    c.width = Math.round(sw * scale);
-    c.height = Math.round(sh * scale);
-    c.getContext("2d").drawImage(source, sx, sy, sw, sh, 0, 0, c.width, c.height);
-    return c.toDataURL("image/jpeg", 0.6);
-  };
-
+  /** 🤖 Recorta lo que está dentro del recuadro guía y lo manda a `onCapture`. */
   const capture = async () => {
     const video = videoRef.current;
     const canvas = canvasRef.current;
     if (!video || !canvas || video.readyState < 2 || !video.videoWidth) return;
 
-    // El video usa object-fit: cover, así que parte del frame queda fuera de
-    // pantalla. Convertimos el recuadro visible a coordenadas del video real.
-    const rect = video.getBoundingClientRect();
-    const vw = video.videoWidth;
-    const vh = video.videoHeight;
-    const scale = Math.max(rect.width / vw, rect.height / vh);
-    const offsetX = (rect.width - vw * scale) / 2;
-    const offsetY = (rect.height - vh * scale) / 2;
-
-    const boxW = rect.width * BOX_W;
-    const boxH = rect.height * BOX_H;
-    const boxX = (rect.width - boxW) / 2;
-    const boxY = (rect.height - boxH) / 2;
-
-    const sx = Math.max(0, (boxX - offsetX) / scale);
-    const sy = Math.max(0, (boxY - offsetY) / scale);
-    const sw = Math.min(vw - sx, boxW / scale);
-    const sh = Math.min(vh - sy, boxH / scale);
+    const { sx, sy, sw, sh } = guideBoxInVideo(video);
 
     canvas.width = Math.round(sw);
     canvas.height = Math.round(sh);
@@ -133,14 +41,16 @@ const Scanner = ({ onCapture, busy }) => {
     const file = e.target.files?.[0];
     e.target.value = "";
     if (!file) return;
+    let blob = file;
     let thumb = null;
     try {
-      const bmp = await createImageBitmap(file);
-      thumb = makeThumb(bmp, 0, 0, bmp.width, bmp.height);
+      // convierte HEIC del iPhone a JPEG y la achica
+      blob = await toJpegBlob(file);
+      thumb = await toDataUrl(blob, 480, 0.7);
     } catch {
-      /* sin miniatura */
+      /* mandamos el archivo tal cual */
     }
-    onCapture(file, thumb);
+    onCapture(blob, thumb);
   };
 
   return (
@@ -200,7 +110,7 @@ const Scanner = ({ onCapture, busy }) => {
           disabled={busy || cameraState !== "ready"}
           className={styles.shutter}
         >
-          {busy ? <span className={styles.spinner} /> : "Escanear precio"}
+          {busy ? <span className={styles.spinner} /> : "🎰 ESCANEAR"}
         </button>
         <input
           ref={fileRef}

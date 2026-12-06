@@ -1,66 +1,92 @@
+/**
+ * @file Componente raíz de ScanPrice: arma la pantalla y conecta las hojas (modales).
+ * 🤖 Modularizado por IA (Claude). Antes este archivo tenía toda la lógica;
+ * ahora solo compone piezas:
+ *   - `src/hooks/useShoppingActions.js`  escanear, confirmar precio, fotos, modo caja
+ *   - `src/hooks/useCelebration.js`      confeti, vibración y sonidos del juego
+ *   - `src/hooks/useInstallPrompt.js`    botón "Instalar" en Android
+ *   - `src/hooks/useTimedMessage.js`     aviso de error que se borra solo
+ *   - 🤖 `src/hooks/usePayment.js`       pagar con tarjeta (Mobbex) y resultado al volver
+ *   - `src/components/TopBar.jsx` y `src/components/TotalBar.jsx`
+ */
 import { useEffect, useState } from "react";
 import Scanner from "./src/scanner.jsx";
 import PricePicker from "./src/PricePicker.jsx";
 import CartList from "./src/CartList.jsx";
+import ItemSheet from "./src/ItemSheet.jsx";
+import CheckoutSheet from "./src/CheckoutSheet.jsx";
+import ImageViewer from "./src/ImageViewer.jsx";
+import GameToasts from "./src/GameToasts.jsx";
+import Achievements from "./src/Achievements.jsx";
+import Confetti from "./src/Confetti.jsx";
+import IosInstallTip from "./src/IosInstallTip.jsx";
+import TopBar from "./src/components/TopBar.jsx";
+import TotalBar from "./src/components/TotalBar.jsx";
+import PaymentResult from "./src/components/PaymentResult.jsx"; // 🤖 pagos
 import { useCart } from "./src/cart.js";
-import { scanPrice, warmUp } from "./src/api.js";
-import { formatMoney } from "./src/format.js";
+import { useGame } from "./src/game.js";
+import { warmUp } from "./src/api.js";
+import { sfx } from "./src/sfx.js";
+import { useInstallPrompt } from "./src/hooks/useInstallPrompt.js";
+import { useTimedMessage } from "./src/hooks/useTimedMessage.js";
+import { useCelebration } from "./src/hooks/useCelebration.js";
+import { useShoppingActions } from "./src/hooks/useShoppingActions.js";
+import { usePayment } from "./src/hooks/usePayment.js"; // 🤖 pagos
 import styles from "./app.module.css";
 
 function App() {
   const cart = useCart();
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState("");
-  const [picker, setPicker] = useState(null); // { candidates, image }
+  const game = useGame();
+  const [error, setError] = useTimedMessage(4000);
+  const { confetti, totalPulse, celebrate } = useCelebration(game, cart.items.length);
+  const actions = useShoppingActions({ cart, game, celebrate, setError });
+  const { canInstall, install } = useInstallPrompt();
+  const payment = usePayment(); // 🤖 pagos con tarjeta
 
-  // Despierta el servicio OCR apenas se abre la app
+  // 🤖 Estado de las hojas (modales) abiertas
+  const [openItem, setOpenItem] = useState(null);
+  const [checkout, setCheckout] = useState(false);
+  const [viewImage, setViewImage] = useState(null);
+  const [trophies, setTrophies] = useState(false);
+  const [muted, setMuted] = useState(sfx.isMuted());
+
+  // 🤖 Despierta el servicio OCR apenas abre la app
   useEffect(() => {
     warmUp();
   }, []);
 
-  useEffect(() => {
-    if (!error) return;
-    const t = setTimeout(() => setError(""), 4000);
-    return () => clearTimeout(t);
-  }, [error]);
-
-  const handleCapture = async (blob, image) => {
-    setBusy(true);
-    setError("");
-    try {
-      const candidates = await scanPrice(blob);
-      navigator.vibrate?.(40);
-      setPicker({ candidates, image });
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setBusy(false);
-    }
-  };
-
-  const confirmPrice = (value) => {
-    cart.addItem(value, picker?.image);
-    setPicker(null);
-  };
+  const current = cart.items.find((i) => i.id === openItem);
+  const { picker } = actions;
 
   return (
     <div className={styles.app}>
-      <header className={styles.topbar}>
-        <div className={styles.brand}>
-          <span className={styles.logo}>$</span>
-          <span>ScanPrice</span>
-        </div>
-        <button
-          type="button"
-          className={styles.manualBtn}
-          onClick={() => setPicker({ candidates: [], image: null, manualOnly: true })}
-        >
-          + Manual
-        </button>
-      </header>
+      <TopBar
+        game={game}
+        canInstall={canInstall}
+        onInstall={install}
+        onManual={actions.openManual}
+        muted={muted}
+        onToggleMute={() => {
+          sfx.setMuted(!muted);
+          setMuted(!muted);
+        }}
+        onTrophies={() => setTrophies(true)}
+      />
 
       <main className={styles.main}>
-        <Scanner onCapture={handleCapture} busy={busy} />
+        <IosInstallTip />
+        {/* 🤖 Resultado del pago al volver de Mobbex */}
+        {payment.result && (
+          <PaymentResult
+            result={payment.result}
+            onClose={payment.clearResult}
+            onClearCart={() => {
+              cart.clear();
+              payment.clearResult();
+            }}
+          />
+        )}
+        <Scanner onCapture={actions.handleCapture} busy={actions.busy} />
 
         {error && (
           <div className={styles.toast} role="alert">
@@ -70,32 +96,69 @@ function App() {
 
         <CartList
           items={cart.items}
-          onQty={cart.updateQty}
+          onQty={(id, d) => {
+            sfx.tap();
+            cart.updateQty(id, d);
+          }}
           onRemove={cart.removeItem}
+          onOpen={setOpenItem}
+          onPhoto={actions.addPhoto}
+          onCheckout={() => setCheckout(true)}
           onClear={() => {
             if (window.confirm("¿Vaciar el carrito?")) cart.clear();
           }}
         />
       </main>
 
-      <footer className={styles.totalBar}>
-        <div>
-          <span className={styles.totalLabel}>
-            Total · {cart.count} {cart.count === 1 ? "producto" : "productos"}
-          </span>
-          <span className={styles.totalValue}>{formatMoney(cart.total)}</span>
-        </div>
-      </footer>
+      <TotalBar total={cart.total} count={cart.count} pulse={totalPulse} />
+
+      <GameToasts events={game.events} />
+      <Confetti trigger={confetti.n} big={confetti.big} />
 
       {picker && (
         <PricePicker
           candidates={picker.candidates}
           image={picker.image}
           manualOnly={picker.manualOnly}
-          onConfirm={confirmPrice}
-          onCancel={() => setPicker(null)}
+          onConfirm={actions.confirmPrice}
+          onCancel={actions.closePicker}
         />
       )}
+
+      {current && (
+        <ItemSheet
+          key={current.id}
+          item={current}
+          onPhoto={(img) => actions.addPhoto(current.id, img)}
+          onViewImage={setViewImage}
+          onRemove={() => {
+            cart.removeItem(current.id);
+            setOpenItem(null);
+          }}
+          onSave={(patch) => {
+            if (patch.name && !current.name) game.onNamed();
+            cart.updateItem(current.id, patch);
+            sfx.coin();
+            setOpenItem(null);
+          }}
+          onClose={() => setOpenItem(null)}
+        />
+      )}
+
+      {checkout && (
+        <CheckoutSheet
+          items={cart.items}
+          onVerify={actions.verify}
+          onViewImage={setViewImage}
+          onClose={() => setCheckout(false)}
+          onPay={() => payment.pay(cart.items)}
+          paying={payment.paying}
+          payError={payment.payError}
+        />
+      )}
+
+      {trophies && <Achievements game={game} onClose={() => setTrophies(false)} />}
+      {viewImage && <ImageViewer src={viewImage} onClose={() => setViewImage(null)} />}
     </div>
   );
 }

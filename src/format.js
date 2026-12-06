@@ -1,3 +1,7 @@
+/**
+ * @file Formato de dinero en pesos argentinos y lectura de precios escritos por el usuario.
+ * 🤖 Encabezado de documentación agregado por IA (Claude).
+ */
 const make = (digits) =>
   new Intl.NumberFormat("es-AR", {
     style: "currency",

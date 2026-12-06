@@ -1,9 +1,15 @@
-import React, { useState } from "react";
+/**
+ * @file Hoja para elegir/corregir el precio escaneado, con animación de tragamonedas.
+ * 🤖 Encabezado de documentación agregado por IA (Claude).
+ */
+import React, { useEffect, useState } from "react";
 import styles from "./PricePicker.module.css";
 import { formatMoney, parseUserPrice } from "./format.js";
+import SlotNumber from "./SlotNumber.jsx";
+import { sfx } from "./sfx.js";
 
 /**
- * Hoja inferior para confirmar el precio.
+ * Hoja para confirmar el precio, con animación de tragamonedas.
  * - Si hay varios candidatos, el usuario elige uno.
  * - Siempre puede corregirlo a mano.
  */
@@ -11,12 +17,23 @@ const PricePicker = ({ candidates, image, manualOnly = false, onConfirm, onCance
   const [selected, setSelected] = useState(candidates[0]?.value ?? null);
   const [manual, setManual] = useState("");
   const [useManual, setUseManual] = useState(candidates.length === 0);
+  const [name, setName] = useState("");
+  const [shown, setShown] = useState(0);
 
   const manualValue = parseUserPrice(manual);
   const finalValue = useManual ? manualValue : selected;
   const canConfirm = Number.isFinite(finalValue) && finalValue > 0;
-
   const several = candidates.length > 1;
+
+  // los rodillos arrancan en 0 y "caen" en el precio
+  useEffect(() => {
+    const t = setTimeout(() => setShown(canConfirm ? finalValue : 0), 60);
+    return () => clearTimeout(t);
+  }, [finalValue, canConfirm]);
+
+  const confirm = () => {
+    if (canConfirm) onConfirm(finalValue, name.trim(), useManual ? "manual" : "scan");
+  };
 
   return (
     <div className={styles.backdrop} onClick={onCancel}>
@@ -28,27 +45,30 @@ const PricePicker = ({ candidates, image, manualOnly = false, onConfirm, onCance
       >
         <div className={styles.handle} />
 
-        <header className={styles.header}>
+        <div className={styles.machine}>
+          <div className={styles.lights} />
+          <p className={styles.machineTitle}>
+            {candidates.length === 0
+              ? manualOnly
+                ? "✍️ CARGA MANUAL"
+                : "😵 NO SALIÓ…"
+              : several
+              ? "🎰 ¡VARIOS PREMIOS!"
+              : "💰 ¡PRECIO!"}
+          </p>
+          <SlotNumber value={shown} className={styles.machineSlot} />
           {image && <img src={image} alt="" className={styles.thumb} />}
-          <div>
-            <h2>
-              {candidates.length === 0
-                ? "Cargá el precio"
-                : several
-                ? "Encontramos varios precios"
-                : "Precio detectado"}
-            </h2>
-            <p>
-              {several
-                ? "Elegí el que corresponde al producto."
-                : candidates.length
-                ? "Confirmalo o corregilo antes de agregarlo."
-                : manualOnly
-                ? "Escribí el precio del producto."
-                : "No pudimos leerlo, escribilo a mano."}
-            </p>
-          </div>
-        </header>
+        </div>
+
+        <p className={styles.help}>
+          {several
+            ? "Encontramos varios precios. Elegí el del producto:"
+            : candidates.length
+            ? "Confirmalo o corregilo antes de sumarlo."
+            : manualOnly
+            ? "Escribí el precio del producto."
+            : "No pudimos leer la etiqueta. Escribí el precio a mano."}
+        </p>
 
         {candidates.length > 0 && (
           <div className={styles.options}>
@@ -60,6 +80,7 @@ const PricePicker = ({ candidates, image, manualOnly = false, onConfirm, onCance
                   key={c.value}
                   className={`${styles.option} ${active ? styles.active : ""}`}
                   onClick={() => {
+                    sfx.tap();
                     setSelected(c.value);
                     setUseManual(false);
                   }}
@@ -88,17 +109,21 @@ const PricePicker = ({ candidates, image, manualOnly = false, onConfirm, onCance
           />
         </label>
 
+        <input
+          className={styles.name}
+          placeholder="¿Qué producto es? (opcional, +5 XP)"
+          value={name}
+          maxLength={40}
+          onChange={(e) => setName(e.target.value)}
+          onKeyDown={(e) => e.key === "Enter" && confirm()}
+        />
+
         <div className={styles.footer}>
           <button type="button" className={styles.ghost} onClick={onCancel}>
-            {manualOnly ? "Cancelar" : "Reintentar"}
+            {manualOnly ? "Cancelar" : "↻ Otra vez"}
           </button>
-          <button
-            type="button"
-            className={styles.primary}
-            disabled={!canConfirm}
-            onClick={() => onConfirm(finalValue)}
-          >
-            Agregar {canConfirm ? formatMoney(finalValue) : ""}
+          <button type="button" className={styles.primary} disabled={!canConfirm} onClick={confirm}>
+            SUMAR {canConfirm ? formatMoney(finalValue) : ""}
           </button>
         </div>
       </div>
