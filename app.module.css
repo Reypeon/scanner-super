@@ -14,7 +14,7 @@
   gap: 10px;
   padding: calc(10px + var(--safe-top)) calc(16px + var(--safe-right)) 10px
     calc(16px + var(--safe-left));
-  background: rgba(255, 255, 255, 0.92);
+  background: var(--topbar-bg);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--border);
@@ -85,7 +85,7 @@
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: thin;
-  scrollbar-color: rgba(21, 33, 26, 0.2) transparent;
+  scrollbar-color: var(--scrollbar) transparent;
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -103,7 +103,7 @@
   padding: 12px 18px;
   border-radius: 14px;
   background: var(--text);
-  color: #fff;
+  color: var(--bg);
   font-size: 14px;
   font-weight: 600;
   box-shadow: var(--shadow-lg);
@@ -127,7 +127,7 @@
     calc(20px + var(--safe-left));
   background: var(--surface);
   border-top: 1px solid var(--border);
-  box-shadow: 0 -6px 24px rgba(21, 33, 26, 0.06);
+  box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.06);
 }
 
 .totalBar > div {

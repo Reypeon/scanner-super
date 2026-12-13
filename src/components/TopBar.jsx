@@ -16,8 +16,20 @@ import styles from "../../app.module.css";
  * @param {boolean} props.muted
  * @param {() => void} props.onToggleMute
  * @param {() => void} props.onTrophies Abre la pantalla de logros.
+ * @param {"light" | "dark"} props.theme 🤖 Tema actual.
+ * @param {() => void} props.onToggleTheme 🤖 Cambia entre claro y oscuro.
  */
-const TopBar = ({ game, canInstall, onInstall, onManual, muted, onToggleMute, onTrophies }) => (
+const TopBar = ({
+  game,
+  canInstall,
+  onInstall,
+  onManual,
+  muted,
+  onToggleMute,
+  onTrophies,
+  theme,
+  onToggleTheme,
+}) => (
   <header className={styles.topbar}>
     <div className={styles.brand}>
       {/* 🤖 2026-12-13: logo SVG en lugar del emoji 🎰 */}
@@ -43,7 +55,14 @@ const TopBar = ({ game, canInstall, onInstall, onManual, muted, onToggleMute, on
         ✍️ Manual
       </button>
     </div>
-    <GameHud game={game} muted={muted} onToggleMute={onToggleMute} onTrophies={onTrophies} />
+    <GameHud
+      game={game}
+      muted={muted}
+      onToggleMute={onToggleMute}
+      onTrophies={onTrophies}
+      theme={theme}
+      onToggleTheme={onToggleTheme}
+    />
   </header>
 );
 

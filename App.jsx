@@ -8,6 +8,7 @@
  *   - `src/hooks/useTimedMessage.js`     aviso de error que se borra solo
  *   - 🤖 `src/hooks/usePayment.js`       pagar con tarjeta (Mobbex). 🤖 2026-12-13: PAUSADO,
  *     el botón de pagar ya no se muestra en Modo caja; queda el código para un futuro plan Premium.
+ *   - 🤖 `src/hooks/useTheme.js`         modo claro / oscuro
  *   - `src/components/TopBar.jsx` y `src/components/TotalBar.jsx`
  */
 import { useEffect, useState } from "react";
@@ -33,6 +34,7 @@ import { useTimedMessage } from "./src/hooks/useTimedMessage.js";
 import { useCelebration } from "./src/hooks/useCelebration.js";
 import { useShoppingActions } from "./src/hooks/useShoppingActions.js";
 import { usePayment } from "./src/hooks/usePayment.js"; // 🤖 pagos
+import { useTheme } from "./src/hooks/useTheme.js"; // 🤖 modo oscuro
 import styles from "./app.module.css";
 
 function App() {
@@ -43,6 +45,7 @@ function App() {
   const actions = useShoppingActions({ cart, game, celebrate, setError });
   const { canInstall, install } = useInstallPrompt();
   const payment = usePayment(); // 🤖 pagos con tarjeta
+  const { theme, toggleTheme } = useTheme(); // 🤖 modo claro / oscuro
 
   // 🤖 Estado de las hojas (modales) abiertas
   const [openItem, setOpenItem] = useState(null);
@@ -72,6 +75,11 @@ function App() {
           setMuted(!muted);
         }}
         onTrophies={() => setTrophies(true)}
+        theme={theme}
+        onToggleTheme={() => {
+          sfx.tap();
+          toggleTheme();
+        }}
       />
 
       <main className={styles.main}>

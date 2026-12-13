@@ -7,7 +7,18 @@
       content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"
     />
     <meta name="theme-color" content="#f5f7f2" />
-    <meta name="color-scheme" content="light" />
+    <meta name="color-scheme" content="light dark" />
+    <!-- 🤖 Tema claro/oscuro antes de pintar, para que no "parpadee" (ver src/hooks/useTheme.js) -->
+    <script>
+      (function () {
+        var t = null;
+        try { t = localStorage.getItem("scanner_theme"); } catch (e) {}
+        if (t !== "light" && t !== "dark")
+          t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.dataset.theme = t;
+        document.querySelector('meta[name="theme-color"]').content = t === "dark" ? "#0e1411" : "#f5f7f2";
+      })();
+    </script>
 
     <!-- App instalable (pantalla completa, sin barra del navegador) -->
     <link rel="manifest" href="/manifest.webmanifest" />

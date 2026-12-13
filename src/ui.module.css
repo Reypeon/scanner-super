@@ -128,7 +128,7 @@
 }
 
 .combo {
-  color: #d9480f !important;
+  color: var(--combo) !important;
 }
 
 .xpBar {
@@ -281,7 +281,7 @@
   display: grid;
   place-items: center;
   pointer-events: none;
-  background: rgba(245, 247, 242, 0.6);
+  background: var(--veil);
   animation: fadeInOut 3s ease forwards;
 }
 
@@ -342,7 +342,7 @@
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  background: rgba(21, 33, 26, 0.45);
+  background: var(--overlay);
   -webkit-backdrop-filter: blur(4px);
   backdrop-filter: blur(4px);
   animation: fade 0.2s ease-out;
@@ -448,7 +448,7 @@
   position: relative;
   aspect-ratio: 4 / 3;
   border-radius: 18px;
-  border: 2px dashed #c6d2c4;
+  border: 2px dashed var(--dash);
   background: var(--surface-2);
   overflow: hidden;
   cursor: pointer;
@@ -565,7 +565,7 @@
 
 .progress div {
   height: 100%;
-  background: #9fe2b5;
+  background: var(--ok-border);
   transition: width 0.5s ease;
 }
 
@@ -599,7 +599,7 @@
 }
 
 .st_ok {
-  border-color: #9fe2b5;
+  border-color: var(--ok-border);
   background: var(--primary-soft);
 }
 
@@ -662,7 +662,7 @@
   flex-direction: column;
   gap: 6px;
   font-size: 12.5px;
-  color: #a1282c;
+  color: var(--danger-ink);
 }
 
 .dispute button {
@@ -829,7 +829,7 @@
   padding: 12px 12px 12px 14px;
   border-radius: 18px;
   background: var(--info-soft);
-  border: 1px solid #c9d9ff;
+  border: 1px solid var(--info-border);
   animation: fade 0.3s ease-out;
 }
 
@@ -872,7 +872,7 @@
   height: 28px;
   border: 0;
   border-radius: 50%;
-  background: rgba(21, 33, 26, 0.06);
+  background: var(--soft-btn);
   cursor: pointer;
 }
 
