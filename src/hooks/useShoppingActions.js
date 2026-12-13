@@ -5,7 +5,7 @@
  */
 import { useState } from "react";
 import { itemStatus } from "../cart.js";
-import { scanPrice } from "../api.js";
+import { scanLabel, sendFeedback } from "../api.js";
 import { sfx } from "../sfx.js";
 
 /**
@@ -28,9 +28,10 @@ export function useShoppingActions({ cart, game, celebrate, setError }) {
     setBusy(true);
     setError("");
     try {
-      const candidates = await scanPrice(blob);
+      const { candidates, product } = await scanLabel(blob);
       sfx.coin();
-      setPicker({ candidates, image });
+      // 🤖 guardamos la foto para mandarla al dataset cuando el usuario confirme
+      setPicker({ candidates, image, blob, product });
     } catch (err) {
       sfx.error();
       game.onScanFailed();
@@ -46,6 +47,10 @@ export function useShoppingActions({ cart, game, celebrate, setError }) {
   /** 🤖 El usuario confirmó un precio: lo agrega al carrito y suma XP. */
   const confirmPrice = (value, name, source) => {
     const fromScan = source === "scan" && !picker?.manualOnly;
+    // 🤖 dataset del OCR: foto + precio real (también si lo corrigió a mano)
+    if (picker?.blob) {
+      sendFeedback(picker.blob, { price: value, candidates: picker.candidates, source, name });
+    }
     cart.addItem({
       price: value,
       name,

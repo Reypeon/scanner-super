@@ -14,11 +14,11 @@ import { sfx } from "./sfx.js";
  * - Si hay varios candidatos, el usuario elige uno.
  * - Siempre puede corregirlo a mano.
  */
-const PricePicker = ({ candidates, image, manualOnly = false, onConfirm, onCancel }) => {
+const PricePicker = ({ candidates, image, product = null, manualOnly = false, onConfirm, onCancel }) => {
   const [selected, setSelected] = useState(candidates[0]?.value ?? null);
   const [manual, setManual] = useState("");
   const [useManual, setUseManual] = useState(candidates.length === 0);
-  const [name, setName] = useState("");
+  const [name, setName] = useState(product || ""); // 🤖 nombre sugerido por la IA
   const [shown, setShown] = useState(0);
 
   const manualValue = parseUserPrice(manual);

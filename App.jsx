@@ -128,6 +128,7 @@ function App() {
         <PricePicker
           candidates={picker.candidates}
           image={picker.image}
+          product={picker.product}
           manualOnly={picker.manualOnly}
           onConfirm={actions.confirmPrice}
           onCancel={actions.closePicker}
