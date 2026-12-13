@@ -2,6 +2,7 @@
  * @file Modo caja: verificar lo que cobran contra el precio de góndola.
  * 🤖 Encabezado de documentación agregado por IA (Claude).
  * 🤖 2026-12-06: botón "Pagar con tarjeta" (Mobbex) agregado por IA (Claude).
+ * 🤖 2026-12-13: App.jsx ya no pasa `onPay`, así que el botón no se muestra (pagos pausados hasta un plan Premium).
  */
 import React, { useState } from "react";
 import styles from "./ui.module.css";

@@ -1,5 +1,6 @@
 /**
- * @file Hoja para elegir/corregir el precio escaneado, con animación de tragamonedas.
+ * @file Hoja para elegir/corregir el precio escaneado.
+ * 🤖 2026-12-13: la "máquina tragamonedas" pasó a ser una tarjeta de etiqueta de precio.
  * 🤖 Encabezado de documentación agregado por IA (Claude).
  */
 import React, { useEffect, useState } from "react";
@@ -9,7 +10,7 @@ import SlotNumber from "./SlotNumber.jsx";
 import { sfx } from "./sfx.js";
 
 /**
- * Hoja para confirmar el precio, con animación de tragamonedas.
+ * Hoja para confirmar el precio, mostrado como una etiqueta de góndola.
  * - Si hay varios candidatos, el usuario elige uno.
  * - Siempre puede corregirlo a mano.
  */
@@ -46,15 +47,14 @@ const PricePicker = ({ candidates, image, manualOnly = false, onConfirm, onCance
         <div className={styles.handle} />
 
         <div className={styles.machine}>
-          <div className={styles.lights} />
           <p className={styles.machineTitle}>
             {candidates.length === 0
               ? manualOnly
-                ? "✍️ CARGA MANUAL"
-                : "😵 NO SALIÓ…"
+                ? "Carga manual"
+                : "No pudimos leer el precio"
               : several
-              ? "🎰 ¡VARIOS PREMIOS!"
-              : "💰 ¡PRECIO!"}
+              ? "Encontramos varios precios"
+              : "Precio detectado"}
           </p>
           <SlotNumber value={shown} className={styles.machineSlot} />
           {image && <img src={image} alt="" className={styles.thumb} />}
@@ -123,7 +123,7 @@ const PricePicker = ({ candidates, image, manualOnly = false, onConfirm, onCance
             {manualOnly ? "Cancelar" : "↻ Otra vez"}
           </button>
           <button type="button" className={styles.primary} disabled={!canConfirm} onClick={confirm}>
-            SUMAR {canConfirm ? formatMoney(finalValue) : ""}
+            Sumar {canConfirm ? formatMoney(finalValue) : ""}
           </button>
         </div>
       </div>

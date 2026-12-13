@@ -1,12 +1,13 @@
 /**
- * @file Animación de confeti y monedas.
+ * @file Animación de confeti.
+ * 🤖 2026-12-13: colores de la marca y emojis de súper (sin monedas ni cerezas de casino).
  * 🤖 Encabezado de documentación agregado por IA (Claude).
  */
 import React, { useEffect, useState } from "react";
 import styles from "./ui.module.css";
 
-const COLORS = ["#ff2bd6", "#00f0ff", "#ffd54a", "#39ff88", "#9d4dff"];
-const EMOJIS = ["🪙", "💰", "⭐", "💎", "🍒"];
+const COLORS = ["#12a150", "#ffd43b", "#2563eb", "#7bd88f", "#ff8a3d"];
+const EMOJIS = ["🛒", "🥕", "⭐", "🍎", "🥖"];
 
 /** Lluvia de confeti y monedas. Cambiá `trigger` para disparar una ráfaga. */
 const Confetti = ({ trigger, big = false }) => {

@@ -1,12 +1,13 @@
 /**
  * @file HUD del juego: nivel, barra de XP, combo, racha, logros y sonido.
  * 🤖 Encabezado de documentación agregado por IA (Claude).
+ * 🤖 2026-12-13: botón 🌙/☀️ para cambiar entre modo claro y oscuro.
  */
 import React from "react";
 import styles from "./ui.module.css";
 
 /** Barra superior de juego: nivel, XP, combo y racha de días. */
-const GameHud = ({ game, onTrophies, muted, onToggleMute }) => {
+const GameHud = ({ game, onTrophies, muted, onToggleMute, theme, onToggleTheme }) => {
   const { level, current, need } = game.level;
   const pct = Math.min(100, (current / need) * 100);
 
@@ -38,6 +39,17 @@ const GameHud = ({ game, onTrophies, muted, onToggleMute }) => {
       <button type="button" className={styles.hudBtn} onClick={onToggleMute} aria-label="Sonido">
         {muted ? "🔇" : "🔊"}
       </button>
+      {/* 🤖 modo claro / oscuro */}
+      {onToggleTheme && (
+        <button
+          type="button"
+          className={styles.hudBtn}
+          onClick={onToggleTheme}
+          aria-label={theme === "dark" ? "Pasar a modo claro" : "Pasar a modo oscuro"}
+        >
+          {theme === "dark" ? "☀️" : "🌙"}
+        </button>
+      )}
     </div>
   );
 };

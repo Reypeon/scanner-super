@@ -22,7 +22,7 @@ export const XP = {
 };
 
 export const ACHIEVEMENTS = [
-  { id: "first_scan", icon: "🎰", title: "Primera tirada", desc: "Escaneaste tu primer precio" },
+  { id: "first_scan", icon: "🏷️", title: "Primer escaneo", desc: "Escaneaste tu primer precio" },
   { id: "combo3", icon: "🔥", title: "Combo x3", desc: "3 escaneos seguidos sin fallar" },
   { id: "combo10", icon: "💥", title: "Combo x10", desc: "10 escaneos seguidos sin fallar" },
   { id: "cart10", icon: "🛒", title: "Carrito lleno", desc: "10 productos en el carrito" },

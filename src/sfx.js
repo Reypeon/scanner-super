@@ -1,6 +1,8 @@
 /**
  * @file Efectos de sonido sintetizados con WebAudio (`sfx.coin()`, `sfx.jackpot()`, ...).
  * 🤖 Encabezado de documentación agregado por IA (Claude).
+ * 🤖 2026-12-13: sonidos más suaves (ondas seno/triángulo) en lugar de los "bip" de máquina de casino.
+ *    Se mantienen los nombres (`coin`, `jackpot`) para no tocar el resto del código.
  */
 // Efectos de sonido generados con WebAudio (sin archivos de audio).
 let ctx = null;
@@ -68,27 +70,25 @@ export const sfx = {
   tap: () => play(() => tone(660, 0, 0.05, "triangle", 0.05)),
   spin: () =>
     play(() => {
-      for (let i = 0; i < 8; i++) tone(300 + i * 60, i * 0.05, 0.04, "square", 0.03);
+      for (let i = 0; i < 4; i++) tone(520 + i * 90, i * 0.06, 0.06, "triangle", 0.04);
     }),
   coin: () =>
     play(() => {
-      tone(988, 0, 0.08, "square", 0.06);
-      tone(1319, 0.08, 0.25, "square", 0.06);
+      tone(880, 0, 0.1, "sine", 0.09);
+      tone(1175, 0.08, 0.22, "sine", 0.08);
     }),
   jackpot: () =>
     play(() => {
-      [523, 659, 784, 1047, 784, 1047, 1319].forEach((f, i) =>
-        tone(f, i * 0.09, 0.14, "square", 0.06)
-      );
+      [659, 784, 1047].forEach((f, i) => tone(f, i * 0.1, 0.25, "sine", 0.08));
     }),
   levelUp: () =>
     play(() => {
-      [392, 523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.07, 0.2, "sawtooth", 0.04));
+      [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.09, 0.3, "triangle", 0.07));
     }),
   error: () =>
     play(() => {
-      tone(220, 0, 0.15, "sawtooth", 0.05);
-      tone(160, 0.15, 0.25, "sawtooth", 0.05);
+      tone(330, 0, 0.12, "triangle", 0.07);
+      tone(247, 0.12, 0.22, "triangle", 0.07);
     }),
-  shutter: () => play(() => tone(1800, 0, 0.03, "square", 0.04)),
+  shutter: () => play(() => tone(1400, 0, 0.04, "triangle", 0.05)),
 };

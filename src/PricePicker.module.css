@@ -9,7 +9,7 @@
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  background: rgba(5, 0, 12, 0.7);
+  background: var(--overlay);
   -webkit-backdrop-filter: blur(4px);
   backdrop-filter: blur(4px);
   animation: fade 0.2s ease-out;
@@ -29,10 +29,8 @@
   overscroll-behavior: contain;
   padding: 10px 18px calc(18px + var(--safe-bottom));
   border-radius: 28px 28px 0 0;
-  background: linear-gradient(180deg, #2a0f4a, #140828);
-  border: 1px solid rgba(255, 213, 74, 0.4);
-  border-bottom: 0;
-  box-shadow: 0 -10px 50px rgba(255, 213, 74, 0.2);
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
   animation: up 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.1);
 }
 
@@ -46,66 +44,40 @@
   width: 42px;
   height: 5px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.2);
+  background: var(--border);
   margin: 0 auto 14px;
 }
 
-/* la "máquina" */
+/* 🤖 2026-12-13: tarjeta tipo etiqueta de góndola (antes era una tragamonedas) */
 .machine {
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
-  padding: 18px 14px 14px;
-  border-radius: 22px;
-  background: radial-gradient(circle at 50% 0%, #4a1680, #1a0833 70%);
-  border: 3px solid var(--gold);
-  box-shadow: var(--glow-gold), inset 0 0 30px rgba(0, 0, 0, 0.6);
-  overflow: hidden;
-}
-
-/* lucecitas que titilan en el borde */
-.lights {
-  position: absolute;
-  inset: 4px;
+  gap: 6px;
+  padding: 16px 14px 14px;
   border-radius: 18px;
-  pointer-events: none;
-  background:
-    radial-gradient(circle, #fff 1.5px, transparent 2.5px) 0 0 / 18px 18px repeat-x,
-    radial-gradient(circle, #fff 1.5px, transparent 2.5px) 9px 100% / 18px 18px repeat-x;
-  opacity: 0.7;
-  animation: blink 0.6s steps(2) infinite;
-}
-
-@keyframes blink {
-  50% {
-    opacity: 0.2;
-  }
+  background: var(--tag);
+  color: var(--tag-ink);
 }
 
 .machineTitle {
   margin: 0;
-  font-family: var(--display);
-  font-size: 18px;
-  color: var(--pink);
-  text-shadow: var(--glow-pink);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
 }
 
 .machineSlot {
   font-size: 44px;
-  padding: 8px 14px;
-  border-radius: 14px;
-  background: linear-gradient(180deg, #fff, #f1e6ff 45%, #d9c7ff);
-  color: #2a0a40;
-  box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.35);
+  font-weight: 800;
+  letter-spacing: -0.02em;
 }
 
 .thumb {
   max-width: 70%;
   max-height: 56px;
   border-radius: 10px;
-  border: 1px solid var(--border);
   background: #fff;
   object-fit: contain;
 }
@@ -131,7 +103,7 @@
   padding: 14px 16px;
   border-radius: 16px;
   border: 2px solid var(--border);
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--surface);
   text-align: left;
   cursor: pointer;
   transition: all 0.15s;
@@ -151,8 +123,8 @@
 
 .amount {
   flex: 1;
-  font-family: var(--display);
   font-size: 22px;
+  font-weight: 800;
 }
 
 .badge {
@@ -161,21 +133,19 @@
   text-transform: uppercase;
   padding: 4px 8px;
   border-radius: 999px;
-  color: #2a0a00;
-  background: var(--gold);
-  box-shadow: var(--glow-gold);
+  color: var(--primary-dark);
+  background: var(--primary-soft);
 }
 
 .option.active {
-  border-color: var(--pink);
-  background: rgba(255, 43, 214, 0.12);
-  box-shadow: var(--glow-pink);
+  border-color: var(--primary);
+  background: var(--primary-soft);
 }
 
 .option.active .radio {
-  border-color: var(--pink);
-  background: var(--pink);
-  box-shadow: inset 0 0 0 4px #2a0f4a;
+  border-color: var(--primary);
+  background: var(--primary);
+  box-shadow: inset 0 0 0 4px var(--primary-soft);
 }
 
 .manual {
@@ -193,9 +163,9 @@
 
 .manual.active {
   border-style: solid;
-  border-color: var(--cyan);
+  border-color: var(--primary);
   color: var(--text);
-  box-shadow: var(--glow-cyan);
+  box-shadow: var(--ring);
 }
 
 .manual input,
@@ -216,13 +186,14 @@
   padding: 0 16px;
   border-radius: 16px;
   border: 1.5px solid var(--border);
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--surface);
   font-size: 16px;
   font-weight: 600;
 }
 
 .name:focus {
-  border-color: var(--cyan);
+  border-color: var(--primary);
+  box-shadow: var(--ring);
 }
 
 .manual input::placeholder,
@@ -255,31 +226,19 @@
 .primary {
   flex: 1;
   border: 0;
-  font-family: var(--display);
-  font-weight: 400;
-  font-size: 18px;
-  color: #2a0a00;
-  background: linear-gradient(180deg, #ffe680, var(--gold) 50%, #e0a000);
-  box-shadow: var(--glow-gold), inset 0 -5px 0 rgba(0, 0, 0, 0.2);
-  animation: glow 1.2s ease-in-out infinite alternate;
+  font-size: 17px;
+  color: var(--primary-ink);
+  background: var(--primary);
+  transition: transform 0.12s ease, background 0.2s;
 }
 
 .primary:active:not(:disabled) {
-  transform: translateY(2px);
-  box-shadow: var(--glow-gold), inset 0 -2px 0 rgba(0, 0, 0, 0.2);
-}
-
-@keyframes glow {
-  to {
-    box-shadow:
-      0 0 34px rgba(255, 213, 74, 0.85),
-      inset 0 -5px 0 rgba(0, 0, 0, 0.2);
-  }
+  transform: scale(0.98);
+  background: var(--primary-dark);
 }
 
 .primary:disabled {
   opacity: 0.4;
-  animation: none;
 }
 
 @media (min-width: 860px) {
@@ -289,7 +248,6 @@
   }
   .sheet {
     border-radius: 28px;
-    border-bottom: 1px solid rgba(255, 43, 214, 0.35);
     max-height: 88dvh;
     animation-name: popIn;
   }
