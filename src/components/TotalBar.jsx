@@ -1,5 +1,5 @@
 /**
- * @file Barra inferior con el total del carrito (animado como tragamonedas).
+ * @file Barra inferior con el total del carrito (los dígitos ruedan al cambiar).
  * 🤖 Extraído y documentado por IA (Claude) desde `App.jsx`.
  */
 import React from "react";

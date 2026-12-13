@@ -1,6 +1,6 @@
 .cart {
-  background: linear-gradient(180deg, rgba(34, 16, 63, 0.85), rgba(23, 10, 46, 0.85));
-  border: 1px solid rgba(157, 77, 255, 0.35);
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 14px;
   box-shadow: var(--shadow);
@@ -16,11 +16,10 @@
 
 .head h2 {
   margin: 0;
-  font-family: var(--display);
-  font-weight: 400;
+  font-weight: 800;
   font-size: 18px;
-  color: var(--cyan);
-  text-shadow: var(--glow-cyan);
+  letter-spacing: -0.01em;
+  color: var(--text);
   display: flex;
   align-items: center;
   gap: 8px;
@@ -28,13 +27,12 @@
 }
 
 .head h2 span {
-  font-family: "Outfit", sans-serif;
   font-size: 12px;
   font-weight: 800;
   padding: 2px 8px;
   border-radius: 999px;
-  background: rgba(0, 240, 255, 0.15);
-  text-shadow: none;
+  color: var(--primary-dark);
+  background: var(--primary-soft);
 }
 
 .headBtns {
@@ -49,9 +47,8 @@
   border-radius: 999px;
   font-weight: 800;
   font-size: 14px;
-  color: #2a0a00;
-  background: linear-gradient(180deg, #ffe680, var(--gold));
-  box-shadow: var(--glow-gold);
+  color: var(--primary-ink);
+  background: var(--primary);
   cursor: pointer;
   white-space: nowrap;
 }
@@ -92,20 +89,20 @@
   gap: 10px;
   padding: 8px;
   border-radius: 18px;
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--surface);
   border: 1px solid var(--border);
-  animation: pop 0.45s cubic-bezier(0.2, 1.5, 0.4, 1);
+  animation: pop 0.35s ease-out;
 }
 
 .itemDiff {
-  border-color: rgba(255, 77, 109, 0.7);
-  box-shadow: 0 0 14px rgba(255, 77, 109, 0.25);
+  border-color: var(--danger);
+  background: var(--danger-soft);
 }
 
 @keyframes pop {
   from {
     opacity: 0;
-    transform: scale(0.85) translateY(-10px);
+    transform: translateY(-8px);
   }
 }
 
@@ -116,8 +113,8 @@
   overflow: hidden;
   flex-shrink: 0;
   padding: 0;
-  border: 2px dashed rgba(255, 43, 214, 0.55);
-  background: rgba(255, 43, 214, 0.08);
+  border: 2px dashed #c6d2c4;
+  background: var(--surface-2);
   cursor: pointer;
   display: grid;
   place-items: center;
@@ -131,7 +128,7 @@
 
 .photo:has(img) {
   border-style: solid;
-  border-color: rgba(255, 213, 74, 0.6);
+  border-color: var(--border);
 }
 
 .photoEmpty {
@@ -140,13 +137,12 @@
   align-items: center;
   font-size: 22px;
   line-height: 1;
-  animation: bob 1.6s ease-in-out infinite;
 }
 
 .photoEmpty small {
   font-size: 10px;
   font-weight: 800;
-  color: var(--green);
+  color: var(--primary);
   margin-top: 3px;
 }
 
@@ -185,10 +181,10 @@
 }
 
 .price {
-  font-family: var(--display);
   font-size: 19px;
-  color: var(--gold);
-  text-shadow: 0 0 10px rgba(255, 213, 74, 0.45);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--text);
 }
 
 .meta {
@@ -211,13 +207,13 @@
 }
 
 .tagScan {
-  background: rgba(57, 255, 136, 0.12);
-  color: var(--green);
+  background: var(--primary-soft);
+  color: var(--primary-dark);
 }
 
 .tagManual {
-  background: rgba(0, 240, 255, 0.12);
-  color: var(--cyan);
+  background: var(--info-soft);
+  color: var(--info);
 }
 
 .subtotal {
@@ -231,7 +227,7 @@
   gap: 2px;
   padding: 3px;
   border-radius: 14px;
-  background: rgba(0, 0, 0, 0.3);
+  background: var(--surface-2);
 }
 
 .qty span {
@@ -244,15 +240,15 @@
   height: 26px;
   border-radius: 9px;
   border: 0;
-  background: var(--surface-2);
+  background: var(--surface);
   font-size: 15px;
   font-weight: 800;
   cursor: pointer;
 }
 
 .qty button:first-child {
-  background: var(--pink);
-  box-shadow: var(--glow-pink);
+  background: var(--primary);
+  color: var(--primary-ink);
 }
 
 .empty {
@@ -262,21 +258,21 @@
   gap: 4px;
   padding: 28px 16px;
   border-radius: var(--radius);
-  border: 2px dashed rgba(255, 43, 214, 0.4);
+  border: 2px dashed #c6d2c4;
+  background: var(--surface);
   color: var(--muted);
   text-align: center;
 }
 
 .empty p {
   margin: 6px 0 0;
-  font-family: var(--display);
-  color: var(--pink);
-  text-shadow: var(--glow-pink);
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--text);
 }
 
 .emptyIcon {
   font-size: 40px;
-  animation: bob 1.6s ease-in-out infinite;
 }
 
 @media (max-width: 360px) {

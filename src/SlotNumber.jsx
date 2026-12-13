@@ -1,5 +1,6 @@
 /**
- * @file Monto con dígitos que giran como rodillos de tragamonedas.
+ * @file Monto con dígitos que ruedan (tipo cuentakilómetros) cuando cambia el valor.
+ * 🤖 2026-12-13: animación más corta y sin rebote, para dejar el estilo casino.
  * 🤖 Encabezado de documentación agregado por IA (Claude).
  */
 import React from "react";
@@ -7,8 +8,7 @@ import styles from "./ui.module.css";
 import { formatMoney } from "./format.js";
 
 /**
- * Muestra un monto con dígitos que giran como rodillos de tragamonedas
- * cada vez que cambia el valor.
+ * Muestra un monto con dígitos que ruedan suavemente cada vez que cambia el valor.
  */
 const DIGITS = "0123456789";
 

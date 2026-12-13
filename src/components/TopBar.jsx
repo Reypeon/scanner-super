@@ -20,9 +20,12 @@ import styles from "../../app.module.css";
 const TopBar = ({ game, canInstall, onInstall, onManual, muted, onToggleMute, onTrophies }) => (
   <header className={styles.topbar}>
     <div className={styles.brand}>
-      <span className={styles.logo}>🎰</span>
+      {/* 🤖 2026-12-13: logo SVG en lugar del emoji 🎰 */}
+      <span className={styles.logo}>
+        <img src="/icons/logo.svg" alt="" />
+      </span>
       <span className={styles.brandText}>
-        SCAN<b>PRICE</b>
+        Scan<b>Price</b>
       </span>
       {canInstall && (
         <button type="button" className={styles.installBtn} onClick={onInstall}>

@@ -1,32 +1,43 @@
 :root {
-  --bg: #0b0018;
-  --surface: #170a2e;
-  --surface-2: #22103f;
-  --border: rgba(255, 255, 255, 0.1);
-  --text: #fff6ff;
-  --muted: #b49ccf;
-  --pink: #ff2bd6;
-  --cyan: #00f0ff;
-  --gold: #ffd54a;
-  --green: #39ff88;
-  --purple: #9d4dff;
-  --danger: #ff4d6d;
-  --accent: var(--gold);
-  --accent-2: var(--pink);
-  --accent-ink: #2a0a00;
-  --radius: 22px;
-  --shadow: 0 14px 40px rgba(0, 0, 0, 0.55);
-  --glow-pink: 0 0 18px rgba(255, 43, 214, 0.55);
-  --glow-gold: 0 0 22px rgba(255, 213, 74, 0.55);
-  --glow-cyan: 0 0 18px rgba(0, 240, 255, 0.5);
+  /* 🤖 2026-12-13: paleta "Fresco" (clara, de súper) en lugar del estilo casino. Diseño por IA (Claude). */
+  --bg: #f5f7f2;
+  --surface: #ffffff;
+  --surface-2: #eef2ea;
+  --border: #e1e7dc;
+  --text: #15211a;
+  --muted: #5f6d64;
+  --primary: #12a150;
+  --primary-dark: #0b7a3b;
+  --primary-soft: #e2f5e9;
+  --primary-ink: #ffffff;
+  --tag: #ffd43b; /* amarillo etiqueta de precio */
+  --tag-soft: #fff6cc;
+  --tag-ink: #3d2f00;
+  --info: #2563eb;
+  --info-soft: #e7efff;
+  --danger: #e5484d;
+  --danger-soft: #fdecec;
+  /* alias de la paleta vieja, por si queda algún uso suelto */
+  --green: var(--primary);
+  --gold: var(--tag);
+  --pink: var(--primary);
+  --cyan: var(--info);
+  --purple: var(--primary-dark);
+  --accent: var(--primary);
+  --accent-2: var(--tag);
+  --accent-ink: var(--primary-ink);
+  --radius: 20px;
+  --shadow: 0 1px 2px rgba(21, 33, 26, 0.06), 0 8px 24px rgba(21, 33, 26, 0.07);
+  --shadow-lg: 0 18px 48px rgba(21, 33, 26, 0.18);
+  --ring: 0 0 0 3px rgba(18, 161, 80, 0.25);
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
   --safe-left: env(safe-area-inset-left, 0px);
   --safe-right: env(safe-area-inset-right, 0px);
-  --display: "Bungee", "Impact", system-ui, sans-serif;
+  --display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
-  color-scheme: dark;
-  font-family: "Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color-scheme: light;
+  font-family: var(--display);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -48,33 +59,7 @@ body {
   -webkit-text-size-adjust: 100%;
   -webkit-tap-highlight-color: transparent;
   color: var(--text);
-  background:
-    radial-gradient(900px 500px at 10% -10%, rgba(255, 43, 214, 0.22), transparent 60%),
-    radial-gradient(900px 500px at 110% 10%, rgba(0, 240, 255, 0.16), transparent 60%),
-    radial-gradient(700px 600px at 50% 120%, rgba(157, 77, 255, 0.25), transparent 60%),
-    var(--bg);
-}
-
-/* brillitos de fondo */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  background-image:
-    radial-gradient(1.5px 1.5px at 20% 30%, rgba(255, 255, 255, 0.5), transparent),
-    radial-gradient(1.5px 1.5px at 70% 15%, rgba(255, 213, 74, 0.6), transparent),
-    radial-gradient(1px 1px at 40% 80%, rgba(0, 240, 255, 0.6), transparent),
-    radial-gradient(1.5px 1.5px at 85% 60%, rgba(255, 43, 214, 0.6), transparent),
-    radial-gradient(1px 1px at 10% 70%, rgba(255, 255, 255, 0.4), transparent);
-  animation: twinkle 4s ease-in-out infinite alternate;
-  z-index: 0;
-}
-
-@keyframes twinkle {
-  to {
-    opacity: 0.35;
-  }
+  background: var(--bg);
 }
 
 #root {

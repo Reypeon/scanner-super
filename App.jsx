@@ -6,7 +6,8 @@
  *   - `src/hooks/useCelebration.js`      confeti, vibración y sonidos del juego
  *   - `src/hooks/useInstallPrompt.js`    botón "Instalar" en Android
  *   - `src/hooks/useTimedMessage.js`     aviso de error que se borra solo
- *   - 🤖 `src/hooks/usePayment.js`       pagar con tarjeta (Mobbex) y resultado al volver
+ *   - 🤖 `src/hooks/usePayment.js`       pagar con tarjeta (Mobbex). 🤖 2026-12-13: PAUSADO,
+ *     el botón de pagar ya no se muestra en Modo caja; queda el código para un futuro plan Premium.
  *   - `src/components/TopBar.jsx` y `src/components/TotalBar.jsx`
  */
 import { useEffect, useState } from "react";
@@ -151,9 +152,8 @@ function App() {
           onVerify={actions.verify}
           onViewImage={setViewImage}
           onClose={() => setCheckout(false)}
-          onPay={() => payment.pay(cart.items)}
-          paying={payment.paying}
-          payError={payment.payError}
+          /* 🤖 2026-12-13: sin botón de pagar (los cobros quedan para un plan Premium más adelante).
+             Para volver a activarlo: onPay={() => payment.pay(cart.items)} paying={payment.paying} payError={payment.payError} */
         />
       )}
 

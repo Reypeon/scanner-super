@@ -6,21 +6,21 @@
   margin: 0 0 12px;
   padding: 12px 14px;
   border-radius: 16px;
-  border: 1px solid rgba(255, 77, 109, 0.6);
-  background: rgba(255, 77, 109, 0.14);
+  border: 1px solid var(--danger);
+  background: var(--danger-soft);
 }
 .approved {
-  border-color: rgba(46, 213, 115, 0.6);
-  background: rgba(46, 213, 115, 0.14);
+  border-color: var(--primary);
+  background: var(--primary-soft);
 }
 .pending {
-  border-color: rgba(255, 200, 0, 0.6);
-  background: rgba(255, 200, 0, 0.12);
+  border-color: var(--tag);
+  background: var(--tag-soft);
 }
 .cancelled,
 .expired {
-  border-color: rgba(255, 255, 255, 0.25);
-  background: rgba(255, 255, 255, 0.06);
+  border-color: var(--border);
+  background: var(--surface-2);
 }
 .icon {
   font-size: 26px;
@@ -38,7 +38,7 @@
 }
 .action,
 .close {
-  border: 1px solid rgba(255, 255, 255, 0.25);
+  border: 1px solid var(--border);
   background: transparent;
   color: inherit;
   border-radius: 12px;

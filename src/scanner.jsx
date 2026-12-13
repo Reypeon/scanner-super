@@ -110,7 +110,7 @@ const Scanner = ({ onCapture, busy }) => {
           disabled={busy || cameraState !== "ready"}
           className={styles.shutter}
         >
-          {busy ? <span className={styles.spinner} /> : "🎰 ESCANEAR"}
+          {busy ? <span className={styles.spinner} /> : "Escanear precio"}
         </button>
         <input
           ref={fileRef}

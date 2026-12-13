@@ -17,9 +17,9 @@ const CartList = ({ items, onQty, onRemove, onOpen, onPhoto, onCheckout, onClear
   if (items.length === 0) {
     return (
       <section className={styles.empty}>
-        <span className={styles.emptyIcon}>🎰</span>
-        <p>¡Tu carrito está vacío!</p>
-        <small>Escaneá tu primera etiqueta y sumá XP</small>
+        <span className={styles.emptyIcon}>🛒</span>
+        <p>Tu lista está vacía</p>
+        <small>Escaneá la etiqueta de un producto para sumarlo</small>
       </section>
     );
   }
